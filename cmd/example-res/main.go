@@ -21,7 +21,7 @@ func main() {
 		addr    = flag.String("addr", ":8092", "admin/debug HTTP address")
 		natsURL = flag.String("nats", "nats://127.0.0.1:4222", "NATS URL")
 		poll    = flag.Duration("poll", 2*time.Second, "poller interval (template: no-op example)")
-		uiDir   = flag.String("ui-dir", "", "optional dir serving the UI bundle at /res-ui/example-res/1.0.0/")
+		uiDir   = flag.String("ui-dir", "", "optional dir serving the UI bundle at /res-ui/example-res/0.0.1/")
 	)
 	flag.Parse()
 	_ = poll
@@ -40,7 +40,7 @@ func main() {
 		})
 		if *uiDir != "" {
 			fs := http.FileServer(http.Dir(*uiDir))
-			mux.Handle("/res-ui/"+example.ServiceID+"/1.0.0/", http.StripPrefix("/res-ui/"+example.ServiceID+"/1.0.0/", fs))
+			mux.Handle("/res-ui/"+example.ServiceID+"/0.0.1/", http.StripPrefix("/res-ui/"+example.ServiceID+"/0.0.1/", fs))
 		}
 		slog.Info("admin listening", "addr", *addr)
 		_ = http.ListenAndServe(*addr, mux)

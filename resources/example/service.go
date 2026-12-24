@@ -23,7 +23,7 @@ func New(be Backend) *Service {
 		be = NewFake()
 	}
 	s := &Service{be: be}
-	svc := arp.New(ServiceID, "1.0.0")
+	svc := arp.New(ServiceID, "0.0.1")
 	svc.Description = "Example resource service (template)."
 	svc.Resource(arp.ResourceType{Type: ItemType, Stateful: true,
 		Description: "An example item. Resource id: example.item/<name> (or example.item/<name>#<scope> per-agent role binding)."})
@@ -32,7 +32,7 @@ func New(be Backend) *Service {
 		"developer":  {Level: 20, Description: "covers watcher; read/write own items, watch own-object events"},
 		"watcher":    {Level: 10, Description: "read-only; watches item changes"},
 	})
-	svc.WithUI(ItemType, arp.UI{Base: "/res-ui/" + ServiceID + "/1.0.0/", Version: "1.0.0", Detail: "example/item-panel", Height: 220})
+	svc.WithUI(ItemType, arp.UI{Base: "/res-ui/" + ServiceID + "/0.0.1/", Version: "0.0.1", Detail: "example/item-panel", Height: 220})
 
 	s.svc = svc
 	s.register()
