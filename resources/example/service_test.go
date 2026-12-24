@@ -26,28 +26,28 @@ func TestRolesAndValidation(t *testing.T) {
 		return srv.Dispatch(arp.Caller{}, id, ItemType, rid, method, raw, id, 3000)
 	}
 	// watcher: get ok, put forbidden
-	if rp := call(ridW, "get_item", map[string]any{}); rp.OK {
+	if rp := call(ridW, "get-item", map[string]any{}); rp.OK {
 		t.Fatal("item does not exist yet; expected error")
 	}
-	if rp := call(ridW, "put_item", map[string]any{"text": "x"}); rp.OK || rp.Error == nil || rp.Error.Code != arp.ErrForbidden {
+	if rp := call(ridW, "put-item", map[string]any{"text": "x"}); rp.OK || rp.Error == nil || rp.Error.Code != arp.ErrForbidden {
 		t.Fatalf("watcher put must be forbidden: %+v", rp.Error)
 	}
 	// developer: put ok, list gets only current item
-	if rp := call(ridD, "put_item", map[string]any{"text": "hello"}); !rp.OK {
+	if rp := call(ridD, "put-item", map[string]any{"text": "hello"}); !rp.OK {
 		t.Fatalf("developer put failed: %+v", rp.Error)
 	}
-	if rp := call(ridD, "get_item", map[string]any{}); !rp.OK {
+	if rp := call(ridD, "get-item", map[string]any{}); !rp.OK {
 		t.Fatalf("developer get failed: %+v", rp.Error)
 	}
 	// invalid args: missing text -> violations with path
-	if rp := call(ridD, "put_item", map[string]any{"text": 123}); rp.OK || rp.Error == nil || rp.Error.Code != arp.ErrInvalidArgs {
+	if rp := call(ridD, "put-item", map[string]any{"text": 123}); rp.OK || rp.Error == nil || rp.Error.Code != arp.ErrInvalidArgs {
 		t.Fatalf("expected invalid_args, got %+v", rp.Error)
 	}
 	// role whitelist for watches
-	if rp := call(ridW, "watch_add", map[string]any{"events": []string{"item_deleted"}}); rp.OK || rp.Error == nil || rp.Error.Code != arp.ErrForbidden {
+	if rp := call(ridW, "watch-add", map[string]any{"events": []string{"item_deleted"}}); rp.OK || rp.Error == nil || rp.Error.Code != arp.ErrForbidden {
 		t.Fatalf("watcher cannot watch item_deleted: %+v", rp.Error)
 	}
-	if rp := call(ridW, "watch_add", map[string]any{"events": []string{"item_updated"}}); !rp.OK {
+	if rp := call(ridW, "watch-add", map[string]any{"events": []string{"item_updated"}}); !rp.OK {
 		t.Fatalf("watcher can watch item_updated: %+v", rp.Error)
 	}
 }

@@ -65,7 +65,7 @@ type WatchRemoveArgs struct {
 func (s *Service) register() {
 	svc := s.svc
 
-	arp.TypedMethod(svc, ItemType, arp.Method{MethodID: "get_item", Effect: "read", RequiredScope: "item:read", RequiredRole: "watcher",
+	arp.TypedMethod(svc, ItemType, arp.Method{MethodID: "get-item", Effect: "read", RequiredScope: "item:read", RequiredRole: "watcher",
 		TimeoutMS: 5000, Description: "Get this item.", UI: &arp.UI{Card: "example/item-card", Height: 140}},
 		func(ctx *arp.Ctx, a GetArgs) (any, *arp.Error) {
 			it, err := s.be.GetItem(itemID(ctx.Resource))
@@ -75,7 +75,7 @@ func (s *Service) register() {
 			return map[string]any{"item": it, "role": ctx.Role}, nil
 		})
 
-	arp.TypedMethod(svc, ItemType, arp.Method{MethodID: "put_item", Effect: "write", RequiredScope: "item:write", RequiredRole: "developer",
+	arp.TypedMethod(svc, ItemType, arp.Method{MethodID: "put-item", Effect: "write", RequiredScope: "item:write", RequiredRole: "developer",
 		TimeoutMS: 5000, Description: "Write this item's text (developer own item / maintainer)."},
 		func(ctx *arp.Ctx, a PutArgs) (any, *arp.Error) {
 			it, err := s.be.PutItem(itemID(ctx.Resource), a.Text)
@@ -85,7 +85,7 @@ func (s *Service) register() {
 			return map[string]any{"item": it}, nil
 		})
 
-	arp.TypedMethod(svc, ItemType, arp.Method{MethodID: "list_items", Effect: "read", RequiredScope: "item:read", RequiredRole: "watcher",
+	arp.TypedMethod(svc, ItemType, arp.Method{MethodID: "list-items", Effect: "read", RequiredScope: "item:read", RequiredRole: "watcher",
 		Description: "List items (maintainer); developer sees the current item only."},
 		func(ctx *arp.Ctx, a EmptyArgs) (any, *arp.Error) {
 			if ctx.Role != "maintainer" {
@@ -103,7 +103,7 @@ func (s *Service) register() {
 		})
 
 	// Subscriptions are stored per resource_id; role whitelist enforced.
-	arp.TypedMethod(svc, ItemType, arp.Method{MethodID: "watch_add", Effect: "write", RequiredScope: "item:read", RequiredRole: "watcher",
+	arp.TypedMethod(svc, ItemType, arp.Method{MethodID: "watch-add", Effect: "write", RequiredScope: "item:read", RequiredRole: "watcher",
 		Description: "Subscribe this resource to event types (role whitelist)."},
 		func(ctx *arp.Ctx, a WatchAddArgs) (any, *arp.Error) {
 			allow := map[string]map[string]bool{
@@ -121,7 +121,7 @@ func (s *Service) register() {
 			return map[string]any{"events": a.Events, "role": ctx.Role}, nil
 		})
 
-	arp.TypedMethod(svc, ItemType, arp.Method{MethodID: "watch_list", Effect: "read", RequiredScope: "item:read", RequiredRole: "watcher",
+	arp.TypedMethod(svc, ItemType, arp.Method{MethodID: "watch-list", Effect: "read", RequiredScope: "item:read", RequiredRole: "watcher",
 		Description: "List subscriptions of this resource."},
 		func(ctx *arp.Ctx, a EmptyArgs) (any, *arp.Error) {
 			return map[string]any{"events": []string{}}, nil
