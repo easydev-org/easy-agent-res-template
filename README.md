@@ -22,7 +22,7 @@ docs/RESOURCE_GUIDE.md             how to write a resource service (checklist)
 ## Quick start
 
 ```sh
-# go.mod references github.com/easydev-org/easy-agent-core v0.0.1 from GitHub
+# go.mod references github.com/easydev-org/easy-agent-core v0.0.2 from GitHub
 # (no local replace directive; `go mod download` fetches it)
 
 # dev: core with embedded NATS on :4222
