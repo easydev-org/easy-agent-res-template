@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>example item card</title>
+<style>body{font:13px system-ui;margin:8px;color:#222;background:transparent}pre{background:#f4f4f5;padding:8px;border-radius:6px;overflow:auto;max-height:160px}.tag{display:inline-block;background:#e0e7ff;border-radius:4px;padding:1px 6px;font-size:11px;margin-right:4px}</style>
+</head><body><div id="root">loading…</div>
+<script>
+function send(m){ parent.postMessage(m, '*') }
+window.addEventListener('message', ev => {
+  const m = ev.data || {};
+  if (m.type === 'card-data') {
+    const d = m.data || {}; const r = (d.result && d.result.item) || {};
+    const root = document.getElementById('root');
+    root.innerHTML = '<span class="tag">example.item</span><b>'+ (r.id || d.resource_id || '') +'</b>' +
+      '<pre>' + JSON.stringify(r.text !== undefined ? {text:r.text, rev:r.rev} : d.result, null, 2).replace(/</g,'&lt;') + '</pre>';
+    send({type:'card-height', height: Math.max(80, root.scrollHeight + 24)});
+  }
+  if (m.type === 'theme') { document.body.style.background = m.theme==='dark' ? '#111' : 'transparent'; document.body.style.color = m.theme==='dark' ? '#eee' : '#222'; }
+});
+send({type:'card-ready'});
+</script></body></html>
