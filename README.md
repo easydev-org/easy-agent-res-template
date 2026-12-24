@@ -22,8 +22,8 @@ docs/RESOURCE_GUIDE.md             how to write a resource service (checklist)
 ## Quick start
 
 ```sh
-# get easy-agent-core next to this repo (replace directive in go.mod)
-git clone https://github.com/easydev-org/easy-agent-core ../easy-agent-core
+# go.mod references github.com/easydev-org/easy-agent-core v0.2.0 from GitHub
+# (no local replace directive; `go mod download` fetches it)
 
 # dev: core with embedded NATS on :4222
 # (see easy-agent-core README) then:
